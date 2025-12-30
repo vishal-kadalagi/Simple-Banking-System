@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Banking System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-university"></i>
+                <h1>Indian Banking System</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#accounts">Accounts</a></li>
+                    <li><a href="#transactions">Transactions</a></li>
+                    <li><a href="#customers">Customers</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h2>Secure & Reliable Banking</h2>
+                <p>Experience the future of banking with our digital platform. Manage your accounts, transactions, and more with ease.</p>
+                <button class="cta-btn" onclick="scrollToSection('accounts')">Get Started</button>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-landmark"></i>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Accounts Section -->
+            <section id="accounts" class="section">
+                <h2><i class="fas fa-piggy-bank"></i> Manage Accounts</h2>
+                <div class="card-grid">
+                    <div class="card">
+                        <i class="fas fa-plus-circle"></i>
+                        <h3>Create Account</h3>
+                        <p>Create a new bank account for customers</p>
+                        <button class="btn" onclick="openModal('createAccountModal')">Create</button>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-search"></i>
+                        <h3>View Balance</h3>
+                        <p>Check account balance and details</p>
+                        <button class="btn" onclick="openModal('balanceModal')">View</button>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-list"></i>
+                        <h3>View Accounts</h3>
+                        <p>See all accounts in the system</p>
+                        <button class="btn" onclick="openModal('viewAccountsModal')">View All</button>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-exchange-alt"></i>
+                        <h3>Deposit/Withdraw</h3>
+                        <p>Perform deposit and withdrawal operations</p>
+                        <button class="btn" onclick="openModal('transactionModal')">Transact</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transactions Section -->
+            <section id="transactions" class="section">
+                <h2><i class="fas fa-exchange-alt"></i> Transactions</h2>
+                <div class="transaction-history">
+                    <h3>Recent Transactions</h3>
+                    <div id="transactionList" class="transaction-list">
+                        <!-- Transactions will be populated here -->
+                        <div class="no-transactions">
+                            <i class="fas fa-history"></i>
+                            <p>No transactions yet</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Customers Section -->
+            <section id="customers" class="section">
+                <h2><i class="fas fa-users"></i> Customers</h2>
+                <div class="card-grid">
+                    <div class="card">
+                        <i class="fas fa-user-plus"></i>
+                        <h3>Add Customer</h3>
+                        <p>Add new customers to the system</p>
+                        <button class="btn" onclick="openModal('addCustomerModal')">Add</button>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-user-circle"></i>
+                        <h3>View Customers</h3>
+                        <p>View all registered customers</p>
+                        <button class="btn" onclick="openModal('viewCustomersModal')">View</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Modals -->
+        <!-- Create Account Modal -->
+        <div id="createAccountModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('createAccountModal')">&times;</span>
+                <h3>Create New Account</h3>
+                <form id="createAccountForm">
+                    <div class="form-group">
+                        <label for="customerName">Customer Name:</label>
+                        <input type="text" id="customerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="accountType">Account Type:</label>
+                        <select id="accountType" required>
+                            <option value="">Select Type</option>
+                            <option value="Savings">Savings</option>
+                            <option value="Current">Current</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="initialBalance">Initial Balance (Rs.):</label>
+                        <input type="number" id="initialBalance" step="0.01" min="0" required>
+                    </div>
+                    <button type="submit" class="btn">Create Account</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Balance Modal -->
+        <div id="balanceModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('balanceModal')">&times;</span>
+                <h3>Check Balance</h3>
+                <form id="balanceForm">
+                    <div class="form-group">
+                        <label for="accountNumber">Account Number:</label>
+                        <input type="text" id="accountNumber" required>
+                    </div>
+                    <button type="submit" class="btn">Check Balance</button>
+                </form>
+                <div id="balanceResult" class="balance-result"></div>
+            </div>
+        </div>
+
+        <!-- Transaction Modal -->
+        <div id="transactionModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('transactionModal')">&times;</span>
+                <h3>Deposit/Withdraw</h3>
+                <form id="transactionForm">
+                    <div class="form-group">
+                        <label for="transAccountNumber">Account Number:</label>
+                        <input type="text" id="transAccountNumber" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="transactionType">Transaction Type:</label>
+                        <select id="transactionType" required>
+                            <option value="">Select Type</option>
+                            <option value="deposit">Deposit</option>
+                            <option value="withdraw">Withdraw</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="transactionAmount">Amount (Rs.):</label>
+                        <input type="number" id="transactionAmount" step="0.01" min="0" required>
+                    </div>
+                    <button type="submit" class="btn">Process</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Add Customer Modal -->
+        <div id="addCustomerModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('addCustomerModal')">&times;</span>
+                <h3>Add New Customer</h3>
+                <form id="addCustomerForm">
+                    <div class="form-group">
+                        <label for="custName">Name:</label>
+                        <input type="text" id="custName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="custAddress">Address:</label>
+                        <input type="text" id="custAddress" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="custPhone">Phone:</label>
+                        <input type="tel" id="custPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="custEmail">Email:</label>
+                        <input type="email" id="custEmail" required>
+                    </div>
+                    <button type="submit" class="btn">Add Customer</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- View Customers Modal -->
+        <div id="viewCustomersModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('viewCustomersModal')">&times;</span>
+                <h3>Customer List</h3>
+                <div id="customerList" class="customer-list">
+                    <!-- Customers will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- View Accounts Modal -->
+        <div id="viewAccountsModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal('viewAccountsModal')">&times;</span>
+                <h3>Account List</h3>
+                <div id="accountList" class="account-list">
+                    <!-- Accounts will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Compiled Java class files
+*.class
+
+# Package files
+*.jar
+*.war
+*.ear
+
+# Log files
+*.log
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Compiled JavaScript
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
